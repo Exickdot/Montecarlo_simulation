@@ -1,0 +1,26 @@
+# 1. Entornos virtuales
+venv/
+env/
+.env
+
+# 2. Archivos de datos confidenciales (Excel y CSV)
+Pharis_historicos/
+*.xlsx
+*.xls
+*.csv
+
+# 3. Caché de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 4. Archivos de configuración de IDE y logs
+.vscode/
+.idea/
+*.log
+
+# 5. Documentación y notas internas de desarrollo
+Planificaion.md
+Indicaciones_parametros_agente.md
+Doc_Pipeline_ETL_Catalogo.md
+rutes_parametro.py
