@@ -52,3 +52,4 @@ with motor_sql.begin() as conn:
     print("¡Base de datos limpia y lista!")
 df_limpio.to_sql('Dim_productos', con=motor_sql, if_exists='append', index=False)
 print("Se subio correctamente")
+

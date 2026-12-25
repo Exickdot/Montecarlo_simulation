@@ -30,3 +30,6 @@ for col in columnas_a_convertir:
         df_consolidado.loc[es_dolar, col] = df_consolidado.loc[es_dolar, col] * tipo_cambio
 
 df_consolidado.loc[es_dolar, 'MONEDA'] = 'S/.'
+
+df_consolidado.to_csv("historico_consolidado_ventas.csv", index = False)
+

@@ -6,16 +6,18 @@ ruta_consoventas = rutes_parametro.ruta_cv
 def lector_ventas ():
     df = pd.read_csv(ruta_consoventas)
     df['FECHA'] = pd.to_datetime(df['FECHA'],dayfirst=True)
-    df = df[df['ESTADO']== 'GENERADA'].copy()
+    #Las proformas son cotizaciones, no ventas
+    df = df[(df['ESTADO']== 'GENERADA') & (df['DOCUMENTO'] != 'PROFORMA')].copy()
     return df
 df = lector_ventas()
 
 def calcular_abc(df):
+    #TOTAL es el importe de todo el documento y se repite en cada linea,
+    #el importe propio de cada producto es TOTAL.1
     df_abc = df.groupby('CODIGO', as_index=False).agg(
-        {
-        'TOTAL': 'sum',
-        'CANTIDAD': 'sum'
-        })
+        TOTAL=('TOTAL.1', 'sum'),
+        CANTIDAD=('CANTIDAD', 'sum')
+    )
     df_abc = df_abc.sort_values(by='TOTAL', ascending=False).reset_index(drop=True)
     df_abc['ACUMULADO'] = (df_abc['TOTAL']/df_abc['TOTAL'].sum()).cumsum()*100
     condiciones = [
